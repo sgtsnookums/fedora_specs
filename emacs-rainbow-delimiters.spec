@@ -33,11 +33,11 @@ for parenthesis/bracket pairs
 emacs -Q -batch -l rainbow-delimiters-test.el -f ert-run-tests-batch-and-exit
 
 %install
-mkdir -p %{buildroot}/%{_emacs_sitelispdir}/%{pkg}
-cp -p %{pkg}.el %{buildroot}%{_emacs_sitelispdir}/%{pkg}
+install -dm 0755 %{buildroot}/%{_emacs_sitelispdir}/%{pkg}
+install -m 0644 %{pkg}.el %{buildroot}%{_emacs_sitelispdir}/%{pkg}
 
-mkdir -p %{buildroot}/%{_emacs_sitestartdir}
-install -pm 644 %SOURCE1 %{buildroot}%{_emacs_sitestartdir}
+install -dm 0755 %{buildroot}/%{_emacs_sitestartdir}
+install -pm 0644 %SOURCE1 %{buildroot}%{_emacs_sitestartdir}
 
 %files
 %doc README.md
